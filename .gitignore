@@ -52,5 +52,6 @@ android/
 ios/
 *.keystore
 *.jks
+keystore.properties
 dreambid-release.keystore
 .gradle/
