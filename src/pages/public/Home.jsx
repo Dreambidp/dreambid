@@ -1009,12 +1009,12 @@ function Home() {
             <div className="flex flex-col md:flex-row justify-center items-center gap-8 max-w-3xl mx-auto">
               {/* Play Store Button */}
               <a
-                href="https://play.google.com/store/apps/details?id=com.dreambid"
+                href="https://play.google.com/store/apps/details?id=com.dreambid.app&pcampaignid=web_share"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-gradient-to-r from-gold to-gold-hover hover:shadow-lg hover:shadow-gold/30 text-midnight-950 px-8 py-4 rounded-lg transition-all duration-300 font-semibold group w-full md:w-auto justify-center"
               >
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3.609 1.814L13.792 12 3.609 22.186a.996.996 0 0 1-.609-.908V2.722c0-.383.22-.744.609-.908zm16.959 7.218l-3.616-2.109V2.5c0-.831.673-1.504 1.504-1.504.616 0 1.157.37 1.401.94l.711 1.575v5.52zm0 8.936v5.52l-.711 1.575c-.244.57-.785.94-1.401.94-.831 0-1.504-.673-1.504-1.504v-4.403l3.616-2.128zm-9.456 2.109l3.616 2.109v-4.237l-3.616 2.128z"/>
                 </svg>
                 <span>Get on Google Play</span>
@@ -1023,30 +1023,19 @@ function Home() {
               {/* QR Code */}
               <div className="flex flex-col items-center gap-3">
                 <p className="text-text-secondary text-sm font-medium">Or scan the QR code</p>
-                <div className="bg-white p-4 rounded-lg shadow-lg">
-                  <svg className="w-32 h-32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    {/* QR code pattern */}
-                    <rect width="100" height="100" fill="white"/>
-                    {/* Top-left position marker */}
-                    <rect x="10" y="10" width="25" height="25" fill="black"/>
-                    <rect x="13" y="13" width="19" height="19" fill="white"/>
-                    <rect x="16" y="16" width="13" height="13" fill="black"/>
-                    {/* Top-right position marker */}
-                    <rect x="65" y="10" width="25" height="25" fill="black"/>
-                    <rect x="68" y="13" width="19" height="19" fill="white"/>
-                    <rect x="71" y="16" width="13" height="13" fill="black"/>
-                    {/* Bottom-left position marker */}
-                    <rect x="10" y="65" width="25" height="25" fill="black"/>
-                    <rect x="13" y="68" width="19" height="19" fill="white"/>
-                    <rect x="16" y="71" width="13" height="13" fill="black"/>
-                    {/* Random data pattern */}
-                    <rect x="45" y="45" width="8" height="8" fill="black"/>
-                    <rect x="55" y="45" width="8" height="8" fill="black"/>
-                    <rect x="35" y="55" width="8" height="8" fill="black"/>
-                    <rect x="55" y="55" width="8" height="8" fill="black"/>
-                    <rect x="45" y="65" width="8" height="8" fill="black"/>
-                  </svg>
-                </div>
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.dreambid.app&pcampaignid=web_share"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open DreamBid on Google Play"
+                  className="bg-white p-3 rounded-xl shadow-lg hover:shadow-gold/20 transition-shadow block"
+                >
+                  <img
+                    src="/dreambid-playstore-qr.svg"
+                    alt="QR code linking to DreamBid on Google Play Store"
+                    className="w-36 h-36 object-contain block"
+                  />
+                </a>
               </div>
             </div>
           </div>

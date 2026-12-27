@@ -3,12 +3,37 @@ import { body, validationResult, query } from 'express-validator';
 import pool, { queryWithRetry } from '../config/database.js';
 import { authenticate, authorize } from '../middleware/auth.js';
 import { uploadImages, uploadPdf, getFileUrl } from '../middleware/upload.js';
+import multer from 'multer';
 import { executeWithRetry } from '../utils/dbRetry.js';
 import { buildAuctionStatusUpdateQuery } from '../utils/propertyQueries.js';
 import { parseAndValidateDecimalField } from '../utils/propertyValidation.js';
 import UserActivity from '../models/UserActivity.js';
 
 const router = express.Router();
+
+const handleUploadImages = (req, res, next) => {
+  uploadImages(req, res, (err) => {
+    if (!err) {
+      return next();
+    }
+
+    if (err instanceof multer.MulterError) {
+      let message = err.message || 'Image upload failed.';
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        const maxMb = Math.round((parseInt(process.env.MAX_FILE_SIZE, 10) || 10 * 1024 * 1024) / (1024 * 1024));
+        message = `One of the selected images exceeds the ${maxMb} MB size limit.`;
+      } else if (err.code === 'LIMIT_FILE_COUNT' || err.code === 'LIMIT_UNEXPECTED_FILE') {
+        message = 'You can upload up to 10 property images at a time.';
+      }
+      return res.status(400).json({ message, error: message });
+    }
+
+    return res.status(400).json({
+      message: err.message || 'Invalid image upload. Please use JPG, PNG, GIF, or WebP files.',
+      error: err.message || 'Invalid image upload.',
+    });
+  });
+};
 
 const isValidImageUrl = (url) => {
   if (!url || typeof url !== 'string') return false;
@@ -289,7 +314,7 @@ router.get('/', [
 // @route   POST /api/properties
 // @desc    Create new property
 // @access  Private (Admin/Staff)
-router.post('/', authenticate, authorize('admin', 'staff'), uploadImages, [
+router.post('/', authenticate, authorize('admin', 'staff'), handleUploadImages, [
   body('title').trim().notEmpty(),
   body('description').optional().trim(),
   body('address').trim().notEmpty(),
@@ -628,7 +653,7 @@ router.get('/:id/images', async (req, res) => {
 // @route   PUT /api/properties/:id
 // @desc    Update property
 // @access  Private (Admin/Staff)
-router.put('/:id', authenticate, authorize('admin', 'staff'), uploadImages, async (req, res) => {
+router.put('/:id', authenticate, authorize('admin', 'staff'), handleUploadImages, async (req, res) => {
   try {
     const { id } = req.params;
 

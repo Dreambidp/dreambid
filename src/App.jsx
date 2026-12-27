@@ -72,6 +72,11 @@ function AppNavigationHandler() {
 
     const setupBackHandler = async () => {
       backButtonHandler = await CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+        const openDialog = document.querySelector('dialog[open]');
+        if (openDialog && typeof openDialog.close === 'function') {
+          openDialog.close();
+          return;
+        }
         if (canGoBack && window.history.length > 1) {
           navigate(-1);
         } else {

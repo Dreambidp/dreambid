@@ -80,10 +80,12 @@ export const propertiesAPI = {
   getAll: (params) => api.get('/properties', { params }),
   getById: (id, params) => api.get(`/properties/${id}`, { params }),
   create: (formData) => api.post('/properties', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 120000,
   }),
   update: (id, formData) => api.put(`/properties/${id}`, formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 120000,
   }),
   delete: (id) => api.delete(`/properties/${id}`),
   uploadPdf: (id, formData) => api.post(`/properties/${id}/pdf`, formData, {

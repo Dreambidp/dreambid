@@ -24,21 +24,33 @@ function AdminBottomNavigation() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-midnight-800 border-t border-midnight-700 shadow-lg md:hidden z-40" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0) + 0.5rem)' }}>
-      <div className="flex justify-around items-center h-16">
+    <nav
+      className="fixed bottom-0 left-0 right-0 bg-midnight-800 border-t border-midnight-700 shadow-lg md:hidden z-40"
+      style={{
+        paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'env(safe-area-inset-left, 0px)',
+        paddingRight: 'env(safe-area-inset-right, 0px)',
+      }}
+    >
+      <div className="flex items-stretch h-16">
         {navItems.map(({ path, label, icon: Icon }) => (
           <button
             key={path}
+            type="button"
             onClick={() => navigate(path)}
-            className={`flex flex-col items-center justify-center w-full h-full transition-all duration-200 ${
+            className={`flex flex-col items-center justify-center flex-1 min-w-0 px-0.5 transition-all duration-200 ${
               isActive(path)
                 ? 'text-gold bg-midnight-700'
                 : 'text-text-muted hover:text-gold hover:bg-midnight-750'
             }`}
             title={label}
+            aria-label={label}
+            aria-current={isActive(path) ? 'page' : undefined}
           >
-            <Icon className="w-6 h-6" />
-            <span className="text-xs mt-0.5 font-medium">{label}</span>
+            <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" aria-hidden="true" />
+            <span className="text-[10px] sm:text-xs mt-0.5 font-medium leading-tight tracking-tight truncate max-w-full">
+              {label}
+            </span>
           </button>
         ))}
       </div>
