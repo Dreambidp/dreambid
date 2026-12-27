@@ -61,8 +61,12 @@ const AREA_UNITS = ['sq ft', 'sq yards', 'acres', 'gajj', 'sq meters', 'hectare'
 
 const DECIMAL_PATTERN = /^\d+(\.\d{1,2})?$/;
 
-const BASE_INPUT_CLASSES =
-  'w-full min-w-0 min-h-[44px] px-3 py-2.5 text-base sm:text-sm text-white placeholder-text-secondary border bg-midnight-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-colors';
+const BASE_CONTROL_CLASSES =
+  'min-w-0 min-h-[44px] px-3 py-2.5 text-base sm:text-sm text-white placeholder-text-secondary border bg-midnight-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-colors';
+
+const BASE_INPUT_CLASSES = `w-full ${BASE_CONTROL_CLASSES}`;
+
+const UNIT_SELECT_CLASSES = `${BASE_CONTROL_CLASSES} border-midnight-600 w-28 sm:w-32 shrink-0`;
 
 const getInputClasses = (hasError = false) =>
   `${BASE_INPUT_CLASSES} ${
@@ -750,7 +754,7 @@ function PropertyForm() {
                   aria-label="Area unit"
                   value={formData.area_unit}
                   onChange={handleChange}
-                  className={`${BASE_INPUT_CLASSES} border-midnight-600 w-28 sm:w-32 shrink-0`}
+                  className={UNIT_SELECT_CLASSES}
                 >
                   {AREA_UNITS.map((unit) => (
                     <option key={unit} value={unit}>
@@ -785,7 +789,7 @@ function PropertyForm() {
                   aria-label="Built-up area unit"
                   value={formData.built_up_area_unit}
                   onChange={handleChange}
-                  className={`${BASE_INPUT_CLASSES} border-midnight-600 w-28 sm:w-32 shrink-0`}
+                  className={UNIT_SELECT_CLASSES}
                 >
                   {AREA_UNITS.map((unit) => (
                     <option key={unit} value={unit}>
@@ -820,7 +824,7 @@ function PropertyForm() {
                   aria-label="Total area unit"
                   value={formData.total_area_unit}
                   onChange={handleChange}
-                  className={`${BASE_INPUT_CLASSES} border-midnight-600 w-28 sm:w-32 shrink-0`}
+                  className={UNIT_SELECT_CLASSES}
                 >
                   {AREA_UNITS.map((unit) => (
                     <option key={unit} value={unit}>
@@ -1042,11 +1046,11 @@ function PropertyForm() {
                           </span>
                         )}
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-midnight-800 border-t border-midnight-600">
+                      <div className="flex flex-col min-[480px]:grid min-[480px]:grid-cols-2 gap-1.5 p-2 bg-midnight-800 border-t border-midnight-600">
                         <button
                           type="button"
                           onClick={() => setCoverImageId(img.id)}
-                          className={`min-h-[38px] px-1.5 rounded text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors ${
+                          className={`min-h-[38px] px-2 rounded text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors ${
                             isCover
                               ? 'bg-gold/20 text-gold border border-gold/40'
                               : 'bg-midnight-700 text-text-primary hover:bg-midnight-600'
@@ -1057,16 +1061,16 @@ function PropertyForm() {
                           ) : (
                             <StarIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           )}
-                          <span className="truncate">{isCover ? 'Cover' : 'Set Cover'}</span>
+                          <span className="whitespace-nowrap">{isCover ? 'Cover' : 'Set Cover'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleRemoveExistingImage(img.id)}
                           aria-label="Remove existing image"
-                          className="min-h-[38px] px-1.5 rounded text-xs font-medium inline-flex items-center justify-center gap-1 bg-red-600/90 text-white hover:bg-red-600 transition-colors"
+                          className="min-h-[38px] px-2 rounded text-xs font-medium inline-flex items-center justify-center gap-1 bg-red-600/90 text-white hover:bg-red-600 transition-colors"
                         >
                           <TrashIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Remove</span>
+                          <span className="whitespace-nowrap">Remove</span>
                         </button>
                       </div>
                     </div>
@@ -1106,11 +1110,11 @@ function PropertyForm() {
                           </span>
                         )}
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-midnight-800 border-t border-midnight-600">
+                      <div className="flex flex-col min-[480px]:grid min-[480px]:grid-cols-2 gap-1.5 p-2 bg-midnight-800 border-t border-midnight-600">
                         <button
                           type="button"
                           onClick={() => setCoverImageId(`new-${index}`)}
-                          className={`min-h-[38px] px-1.5 rounded text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors ${
+                          className={`min-h-[38px] px-2 rounded text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors ${
                             isCover
                               ? 'bg-gold/20 text-gold border border-gold/40'
                               : 'bg-midnight-700 text-text-primary hover:bg-midnight-600'
@@ -1121,16 +1125,16 @@ function PropertyForm() {
                           ) : (
                             <StarIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           )}
-                          <span className="truncate">{isCover ? 'Cover' : 'Set Cover'}</span>
+                          <span className="whitespace-nowrap">{isCover ? 'Cover' : 'Set Cover'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleRemoveNewImage(index)}
                           aria-label={`Remove selected image ${index + 1}`}
-                          className="min-h-[38px] px-1.5 rounded text-xs font-medium inline-flex items-center justify-center gap-1 bg-red-600/90 text-white hover:bg-red-600 transition-colors"
+                          className="min-h-[38px] px-2 rounded text-xs font-medium inline-flex items-center justify-center gap-1 bg-red-600/90 text-white hover:bg-red-600 transition-colors"
                         >
                           <TrashIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Remove</span>
+                          <span className="whitespace-nowrap">Remove</span>
                         </button>
                       </div>
                     </div>

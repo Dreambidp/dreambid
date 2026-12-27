@@ -48,7 +48,7 @@ function AdminBottomNavigation() {
             aria-current={isActive(path) ? 'page' : undefined}
           >
             <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" aria-hidden="true" />
-            <span className="text-[10px] sm:text-xs mt-0.5 font-medium leading-tight tracking-tight truncate max-w-full">
+            <span className="text-[9px] min-[350px]:text-[10px] sm:text-xs mt-0.5 font-medium leading-tight tracking-tight truncate max-w-full">
               {label}
             </span>
           </button>

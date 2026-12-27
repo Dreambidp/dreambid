@@ -1,4 +1,5 @@
 import { useState, useContext, createContext } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '+917428264402';
 const WHATSAPP_API_URL = 'https://api.whatsapp.com/send';
@@ -12,7 +13,13 @@ export const WhatsAppFloatContext = createContext();
 
 export default function WhatsAppFloat() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
   const bottomOffset = useContext(WhatsAppFloatContext) || 'calc(15rem + env(safe-area-inset-bottom, 0))';
+
+  // Hide customer WhatsApp button on admin pages so it does not cover form fields
+  if (location.pathname.startsWith('/admin')) {
+    return null;
+  }
 
   const message = "Hello! I'm interested in learning more about your properties.";
   const normalized = normalizePhone(WHATSAPP_NUMBER);
